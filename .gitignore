@@ -1,0 +1,39 @@
+# === Python & Environment ===
+# Mengabaikan folder virtual environment lokal (jika ada)
+.venv/
+venv/
+ENV/
+env/
+
+# Mengabaikan file konfigurasi rahasia (SANGAT PENTING!)
+.env
+
+# Mengabaikan cache kompilasi Python agar tidak mengotori GitHub
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+
+# === Docker ===
+# Mengabaikan log dari aktivitas container Docker
+*.log
+logs/
+
+# === Database & File Data ===
+# Mengabaikan file data CSV mentah (opsional, jika ukurannya terlalu besar)
+# data/*.csv
+
+# Mengabaikan folder lokal tempat penyimpanan data volume Docker (jika di-mapping ke folder lokal)
+# postgres_data/
+# redis_data/
+
+# === VS Code & IDE ===
+# Mengabaikan folder pengaturan pribadi VS Code Anda
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp

@@ -1,0 +1,50 @@
+version: '3.8'
+
+services:
+  # 1. Service Aplikasi FastAPI Backend
+  web:
+    build: .
+    container_name: transjakarta_backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/app
+    environment:
+      - DATABASE_URL=postgresql://tj_user:tj_password@db:5432/transjakarta_db
+      - REDIS_URL=redis://redis:6379/0
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+
+  # 2. Service Database PostgreSQL (Menampung Data dari CSV Anda)
+  db:
+    image: postgres:15-alpine
+    container_name: transjakarta_postgres
+    environment:
+      - POSTGRES_USER=tj_user
+      - POSTGRES_PASSWORD=tj_password
+      - POSTGRES_DB=transjakarta_db
+    ports:
+      - "5435:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tj_user -d transjakarta_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # 3. Service Redis (Untuk optimasi query data tap gate yang padat)
+  redis:
+    image: redis:7-alpine
+    container_name: transjakarta_redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+
+volumes:
+  postgres_data:
+  redis_data:
